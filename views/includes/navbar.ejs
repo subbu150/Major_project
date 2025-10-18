@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Airbnb Navbar Clone</title>
+  <link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
+    crossorigin="anonymous" 
+    referrerpolicy="no-referrer" 
+  />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* ====== Global Navbar ====== */
+    .airbnb-navbar {
+      border-bottom: 1px solid #e0e0e0;
+      background-color: #ffffff;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 1000;
+    }
+
+    /* Brand Logo */
+    .airbnb-navbar .navbar-brand i {
+      color: #ff385c;
+    }
+
+    /* Nav Links */
+    .nav-link.fw-semibold {
+      font-weight: 600 !important;
+      padding: 0.5rem 0.75rem;
+      font-size: 0.95rem;
+    }
+
+    /* ====== Search Pill ====== */
+    .search-pill-container {
+      display: flex;
+      align-items: center;
+      width: auto;
+      min-width: 350px;
+      max-width: 350px;
+      border: 1px solid #ddd;
+      border-radius: 40px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      transition: box-shadow 0.2s, background-color 0.2s;
+      background-color: #fff;
+    }
+    .search-pill-container:hover {
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .search-segment {
+      cursor: pointer;
+      padding: 7px 16px;
+      flex-grow: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      border-right: 1px solid #e0e0e0;
+    }
+    .search-segment:last-of-type {
+      border-right: none;
+    }
+    .search-segment-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #222;
+    }
+    .search-segment:last-of-type .search-segment-text {
+      color: #717171;
+      font-weight: 400;
+    }
+
+    .search-button-wrap {
+      padding: 0 8px 0 0;
+      flex-shrink: 0;
+    }
+    .search-button {
+      background-color: #ff385c;
+      border: none;
+      border-radius: 50%;
+      height: 36px;
+      width: 36px;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s;
+    }
+    .search-button:hover {
+      background-color: #e03050;
+    }
+
+    /* ====== User Menu ====== */
+    .nav-link.border {
+      border: 1px solid #ddd !important;
+      border-radius: 40px;
+      padding: 6px 10px !important;
+      transition: box-shadow 0.2s;
+    }
+    .nav-link.border:hover {
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+
+    /* ====== Responsive ====== */
+    @media (max-width: 768px) {
+      .search-pill-container {
+        display: none; /* ✅ Hide search bar on small screens */
+      }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-md airbnb-navbar sticky-top">
+  <div class="container-fluid">
+    <!-- Left Logo -->
+    <a class="navbar-brand" href="/listings">
+      <i class="fa-regular fa-compass fa-2x"></i>
+    </a>
+
+    <!-- Mobile Menu Button -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" 
+            data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" 
+            aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Center Search Bar -->
+    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
+      <div class="navbar-nav mx-auto">
+        <form class="d-flex" role="search">
+          <div class="search-pill-container">
+            <div class="search-segment">
+              <span class="search-segment-text">Anywhere</span>
+            </div>
+            <div class="search-segment d-none d-lg-block">
+              <span class="search-segment-text">Any week</span>
+            </div>
+            <div class="search-segment d-flex align-items-center justify-content-between pe-0">
+              <span class="search-segment-text">Add guests</span>
+              <div class="search-button-wrap">
+                <button class="search-button" type="submit">
+                  <i class="fa-solid fa-magnifying-glass fa-sm"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right User Section -->
+      <div class="navbar-nav ms-auto align-items-center">
+        <a class="nav-link fw-semibold" href="/listings/new">Airbnb Add Listing</a>
+
+        <div class="nav-item">
+          <% if(current_user){ %>
+              <a class="nav-link" href="/logout"><b>Logout</b></a>
+          <% } else { %>
+              <a class="nav-link d-inline-block" href="/signup"><b>Signup</b></a>
+              <a class="nav-link d-inline-block" href="/login"><b>Login</b></a>
+          <% } %>
+        </div>
+
+        <a class="nav-link border ms-2 d-flex align-items-center" href="#">
+          <i class="fa-solid fa-bars fa-sm me-2"></i>
+          <i class="fa-solid fa-user"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

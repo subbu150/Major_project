@@ -1,0 +1,244 @@
+
+
+<style>
+    /* Full-page gradient background */
+    body {
+        background: linear-gradient(135deg, #ff6b6b, #f06595, #845ef7);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Segoe UI', Arial, sans-serif;
+        color: #fff;
+        overflow-x: hidden;
+        animation: gradientShift 15s ease infinite;
+    }/* Base button styling */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 500;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    user-select: none;
+}
+
+/* Primary button */
+.btn-primary {
+    background-color: #007bff; /* Bootstrap primary blue */
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-primary:hover {
+    background-color: #0069d9;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary:active {
+    background-color: #005cbf;
+    transform: translateY(0);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+/* Secondary button */
+.btn-secondary {
+    background-color: #6c757d; /* Gray */
+    color: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+.btn-secondary:active {
+    background-color: #545b62;
+    transform: translateY(0);
+    box-shadow: 0 3px 6px rgba(0,0,0,0.05);
+}
+
+/* Outline button */
+.btn-outline {
+    background-color: transparent;
+    color: #007bff;
+    border: 2px solid #007bff;
+}
+
+.btn-outline:hover {
+    background-color: #007bff;
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.btn-outline:active {
+    background-color: #0056b3;
+    color: #fff;
+    transform: translateY(0);
+}
+
+/* Icon inside buttons spacing */
+.btn i {
+    margin-right: 8px;
+}
+
+/* Small and large variants */
+.btn-sm {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+}
+
+.btn-lg {
+    padding: 14px 28px;
+    font-size: 1.125rem;
+}
+
+    @keyframes gradientShift {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .error-container {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 50px 40px;
+        border-radius: 20px;
+        text-align: center;
+        box-shadow: 0 0 50px rgba(0,0,0,0.5);
+        animation: fadeIn 1s ease forwards;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-30px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .error-code {
+        font-size: 10rem;
+        font-weight: 900;
+        color: #ffcc00;
+        text-shadow: 2px 2px 10px #000;
+        animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-20px); }
+    }
+
+    .error-message {
+        font-size: 1.6rem;
+        margin: 20px 0;
+        animation: slideIn 1.2s ease forwards;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateX(-50px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+
+    .error-details {
+        max-width: 600px;
+        margin: 20px auto;
+        padding: 20px;
+        background-color: rgba(255, 255, 255, 0.1);
+        border-left: 5px solid #ffcc00;
+        color: #fff;
+        text-align: left;
+        font-family: monospace;
+        overflow-wrap: break-word;
+        box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    }
+
+    .btn {
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-size: 1.1rem;
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .btn-secondary:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Floating icons animation */
+    .floating-icons {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+    }
+
+    .floating-icons i {
+        position: absolute;
+        font-size: 2rem;
+        opacity: 0.3;
+        animation: floatUp 6s linear infinite;
+        color: #fff;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+        10% { opacity: 0.4; }
+        50% { opacity: 0.7; }
+        100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+</style>
+
+<div class="floating-icons">
+    <i class="fas fa-triangle-exclamation" style="left:10%; animation-delay: 0s;"></i>
+    <i class="fas fa-triangle-exclamation" style="left:30%; animation-delay: 1s;"></i>
+    <i class="fas fa-triangle-exclamation" style="left:50%; animation-delay: 2s;"></i>
+    <i class="fas fa-triangle-exclamation" style="left:70%; animation-delay: 3s;"></i>
+    <i class="fas fa-triangle-exclamation" style="left:90%; animation-delay: 4s;"></i>
+</div>
+
+<div class="row">
+    <div class="col-md-8 offset-md-2 error-container">
+        <div class="error-code">
+            <%= statusCode %>
+        </div>
+
+        <h1 class="display-5 text-light mb-3">
+            Whoops! You seem to have taken a wrong turn. 🚧
+        </h1>
+
+        <p class="error-message">
+            We couldn't find what you were looking for.
+        </p>
+
+        <% if (message && process.env.NODE_ENV !== "production") { %>
+        <div class="error-details border rounded shadow-sm">
+            <h6 class="text-uppercase mb-2">Error Details (Dev Only)</h6>
+            <p class="mb-0"><%= message %></p>
+        </div>
+        <% } %>
+
+        <div class="mt-4">
+            <a href="/listings" class="btn btn-primary btn-lg me-3">
+                <i class="fas fa-home me-2"></i> Go Back Home
+            </a>
+            <a href="javascript:history.back()" class="btn btn-secondary btn-lg">
+                <i class="fas fa-arrow-left me-2"></i> Try Previous Page
+            </a>
+        </div>
+    </div>
+</div>

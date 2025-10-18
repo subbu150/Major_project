@@ -1,0 +1,103 @@
+<% layout("layouts/boilerplate.ejs") %>
+
+<div class="container mt-4">
+  <!-- Listing Card -->
+  <div class="card shadow-sm">
+    <img 
+      src="<%= listing.image?.url || 'https://plus.unsplash.com/premium_photo-1683910767532-3a25b821f7ae?q=80&w=508&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D' %>" 
+      class="card-img-top" 
+      alt="Listing Image"
+    >
+    <div class="card-body">
+    
+      <h3 class="card-title"><%= listing.title %></h3>
+      <p class="card-text text-muted"><%= listing.description %></p>
+      <p class="card-text"><b>Author:</b><i><%= listing.owner.username %></i></p>
+      <ul class="list-group list-group-flush mb-3">
+        <li class="list-group-item"><strong>Price:</strong> ₹<%= listing.price.toLocaleString("en-IN") %></li>
+        <li class="list-group-item"><strong>Location:</strong> <%= listing.location %></li>
+        <li class="list-group-item"><strong>Country:</strong> <%= listing.country %></li>
+      </ul>
+      <!-- <% if(current_user && (listing.owner._id).equals(current_user._id)){ %> -->
+      <div class="d-flex gap-2">
+        <a href="/listings/<%= listing._id %>/edit" class="btn btn-warning">Edit</a>
+        <form action="/listings/<%= listing._id %>?_method=DELETE" method="POST" style="display:inline;">
+          <button type="submit" class="btn btn-danger">Delete</button>
+        </form>
+      </div>
+      <% } %>
+    </div>
+  </div>
+<% if(current_user){ %>
+  <!-- Review Form -->
+  <div class="card shadow-sm mt-5 border-0 rounded-3 needs-validation" novalidate>
+    <div class="card-body p-4">
+      <h4 class="mb-4 text-primary fw-bold text-center">Leave a Review</h4>
+      <form action="/listings/<%= listing._id %>/reviews" method="POST">
+        <div class="mb-3">
+          <label class="form-label d-block">Rating</label>
+          <div class="star-rating">
+            <% for(let i=5; i>=1; i--) { %>
+              <input type="radio" id="star<%= i %>" name="review[rating]" value="<%= i %>" required/>
+              <label for="star<%= i %>">★</label>
+            <% } %>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="review" class="form-label">Your Review</label>
+          <textarea 
+            class="form-control" 
+            id="review" 
+            name="review[comment]" 
+            rows="4" 
+            placeholder="Write your experience..." 
+            required></textarea>
+        </div>
+
+        <div class="d-grid">
+          <button type="submit" class="btn btn-success btn-lg shadow-sm">Submit Review</button>
+        </div>
+      </form>
+    </div>
+  </div>
+<% } %>
+  <!-- Show Reviews -->
+<div class="card shadow-sm mt-5 border-0 rounded-3">
+  <div class="card-body p-4">
+    <h4 class="mb-4 text-dark fw-bold text-center">Customer Reviews</h4>
+
+    <% if(listing.review && listing.review.length > 0) { %>
+      <div class="row row-cols-1 row-cols-md-2 g-4">
+        <% listing.review.forEach(rev => { %>
+          <div class="col">
+            <div class="card h-100 border rounded-3 shadow-sm p-3">
+              <div class="d-flex align-items-center mb-2">
+                <!-- Avatar Placeholder -->
+                <div class="rounded-circle bg-secondary me-3" style="width:40px; height:40px;"></div>
+                <div>
+                  <strong>
+                  @<%= rev.author.username %></strong>
+                  <div class="text-warning small">
+                    <% for(let i=0; i<rev.rating; i++) { %> ★ <% } %>
+                    <% for(let i=rev.rating; i<5; i++) { %> ☆ <% } %>
+                  </div>
+                </div>
+              </div>
+              <p class="mb-0 text-muted"><%= rev.comment %></p>
+              <form action="/listings/<%= listing._id %>/reviews/<%= rev._id %>?_method=DELETE" method="POST" class="mt-2">
+              <button type="submit" class="btn btn-sm btn-outline-danger">Delete Review</button>
+            </form>
+            </div>
+            
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="text-muted text-center">No reviews yet. Be the first to leave one!</p>
+    <% } %>
+  </div>
+</div>
+
+  </div>
+</div>

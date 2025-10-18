@@ -1,0 +1,405 @@
+<% layout("layouts/boilerplate.ejs") %>
+
+<link 
+    rel="stylesheet" 
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
+    crossorigin="anonymous" 
+    referrerpolicy="no-referrer" 
+/>
+
+<style>
+    /* Default (Light Mode) Variables */
+    :root {
+        --bg-color: #ffffff;
+        --text-color: #222222;
+        --card-bg: #ffffff;
+        --link-hover-bg: #f0f0f0;
+        --border-color: #e0e0e0;
+        --shadow-color-subtle: rgba(0,0,0,0.08); /* Subtle shadow for default */
+        --shadow-color-hover: rgba(0,0,0,0.15); /* Stronger shadow for hover */
+        --filter-active-bg: #222;
+        --filter-active-text: #fff;
+        --tax-color: #777777; 
+        
+        /* Fixed Colors */
+        --primary-red: #FF5A5F;
+        
+        /* NEW: Search Bar specific */
+        --search-border: #dddddd;
+        --search-shadow: rgba(0, 0, 0, 0.04);
+    }
+
+    /* Dark Mode Variables (Richer, deeper dark) */
+    .dark-mode {
+        --bg-color: #0d1117; 
+        --text-color: #c9d1d9; 
+        --card-bg: #161b22; 
+        --link-hover-bg: #21262d; 
+        --border-color: #30363d;
+        --shadow-color-subtle: rgba(0,0,0,0.4); /* Dark mode default shadow */
+        --shadow-color-hover: rgba(0,0,0,0.6); /* Dark mode hover shadow */
+        --filter-active-bg: #ffffff; 
+        --filter-active-text: #0d1117; 
+        --tax-color: #8b949e; 
+        
+        /* NEW: Dark Mode Search Bar specific */
+        --search-border: #30363d;
+        --search-shadow: rgba(0, 0, 0, 0.4); 
+    }
+
+    /* Apply base colors to the body */
+    body {
+        background-color: var(--bg-color);
+        color: var(--text-color);
+        transition: background-color 0.3s, color 0.3s;
+    }
+    
+    /* --- GENERAL STYLES ADAPTED --- */
+    .listings-container { padding-top: 2rem; }
+    .navbar { 
+        padding-top: 1rem; 
+        padding-bottom: 1rem; 
+        background-color: var(--card-bg); /* Match header background */
+        border-bottom: 1px solid var(--border-color);
+    }
+    .navbar-brand { color: var(--primary-red) !important; font-size: 1.75rem; font-weight: 700; } 
+    .nav-link { color: var(--text-color) !important; font-weight: 400; transition: color 0.2s; padding: 0 1rem !important; }
+
+    /* NEW: Host link style */
+    .host-link { 
+        color: var(--text-color) !important; 
+        border: 1px solid var(--border-color); 
+        padding: 8px 15px; 
+        border-radius: 40px; 
+        font-weight: 500; 
+        transition: background-color 0.2s, border-color 0.2s;
+        text-decoration: none;
+    }
+    .host-link:hover {
+        background-color: var(--link-hover-bg);
+    }
+
+    /* Filter Bar adaptations */
+    #one { border-radius:25px; } 
+    .filter-bar-container {
+        position: sticky; top: 70px; z-index: 1020;
+        backdrop-filter: blur(10px); 
+        background-color: var(--bg-color); 
+        box-shadow: 0 2px 10px var(--shadow-color-subtle); /* Use the subtle shadow */
+        border-bottom: 1px solid var(--border-color); 
+        padding-top: 0.5rem !important;
+        padding-bottom: 0.5rem !important;
+    }
+    .filter-bar-container .border-start { border-left-color: var(--border-color) !important; }
+    .category-link {
+        padding: 10px 18px; border-radius: 50px; 
+        transition: background-color 0.2s ease, transform 0.1s ease, opacity 0.2s;
+        font-size: 0.85rem; flex-shrink: 0;
+        color: var(--text-color) !important; opacity: 0.8; border-bottom: none !important;
+    }
+    .category-link i { font-size: 1.1rem; margin-bottom: 4px !important; }
+    .category-link:hover { background-color: var(--link-hover-bg); opacity: 1; transform: translateY(-1px); }
+    .category-link.active {
+        background-color: var(--filter-active-bg);
+        color: var(--filter-active-text) !important;
+        opacity: 1; font-weight: 500; transform: none;
+    }
+    .filter-bar-container .btn-dark {
+        background-color: var(--card-bg) !important;
+        color: var(--text-color) !important;
+        border: 1px solid var(--border-color) !important;
+    }
+    .filter-scroll-area { -ms-overflow-style: none; scrollbar-width: none; padding-bottom: 0.5rem; }
+    .filter-scroll-area::-webkit-scrollbar { display: none; }
+    .price-with-tax { font-size: 0.85rem; color: var(--tax-color); margin-left: 0.5rem; }
+
+
+/* --- PROFESSIONAL CARD ENHANCEMENTS --- */
+.card { 
+    background-color: var(--card-bg);
+    border: none; /* Removing the default border for a cleaner look */
+    border-radius: 14px; /* Slightly larger radius */
+    /* Cleaner, more professional shadow */
+    box-shadow: 0 4px 12px var(--shadow-color-subtle); 
+    transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), background-color 0.3s;
+}
+
+.dark-mode .card {
+    /* Subtle inner border/glow for dark mode definition */
+    box-shadow: 0 4px 12px var(--shadow-color-subtle), inset 0 0 0 1px rgba(255, 255, 255, 0.03); 
+}
+
+.card-link:hover .card {
+    /* Enhanced hover effect: slight lift and a high-contrast shadow */
+    transform: translateY(-8px); /* More pronounced lift */
+    box-shadow: 0 18px 36px var(--shadow-color-hover), 0 0 0 2px var(--primary-red); /* Stronger shadow, primary color ring */
+}
+
+/* Image Container */
+.img-container { 
+    height: 280px; 
+    border-radius: 12px; 
+    overflow: hidden; 
+    position: relative; 
+}
+
+/* Image styling */
+.img-container img {
+    /* Ensure image fills container and looks sharp */
+    object-fit: cover;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.5s ease; /* Smooth zoom transition */
+}
+
+.card-link:hover .img-container img {
+    transform: scale(1.05); /* Gentle zoom on hover */
+}
+
+
+/* Image Gradient Overlay for text visibility and smooth transition to card body */
+.img-container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 70%; /* A little taller for a smoother blend */
+    /* Subtle gradient from transparent to a very light/dark version of the card background */
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0) 60%);
+    pointer-events: none; 
+    opacity: 1;
+    transition: background 0.3s;
+}
+.dark-mode .img-container::after {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0) 60%);
+}
+
+/* Typography Refinement */
+.card-title {
+    /* Main title (Location) */
+    font-size: 1.1rem !important; 
+    font-weight: 700 !important;
+    color: var(--text-color) !important; /* Ensure it respects dark mode text color */
+}
+
+.card-text.text-muted { 
+    /* Subtitle (Title) - Slightly lighter color and size for hierarchy */
+    color: var(--tax-color) !important; 
+    font-size: 0.9rem !important; 
+}
+
+/* Price container */
+.listing-price-container {
+    padding-top: 5px; /* More vertical space */
+    font-size: 1rem; /* Standardizing price size */
+}
+
+.original-price {
+    font-weight: 700; /* Bolder price */
+}
+
+.price-with-tax { 
+    font-size: 0.8rem !important; /* Smaller tax text */
+    font-weight: 500;
+}
+
+
+/* Heart icon refinement */
+.fa-heart {
+    transition: color 0.2s, text-shadow 0.2s;
+    /* White with a stronger drop shadow for visibility over any image */
+    text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+.card-link:hover .fa-heart {
+    color: var(--primary-red) !important; 
+    text-shadow: 0 0 10px var(--primary-red); /* Highlight effect on hover */
+}
+/* Ensure the text is dark in light mode and light in dark mode */
+.card-link .text-dark {
+    color: var(--text-color) !important;
+}
+
+</style>
+
+
+<div id="one" class="filter-bar-container px-md-5">
+    <div class="d-flex justify-content-between align-items-center">
+        
+        <div class="d-flex overflow-auto py-2 justify-content-start flex-grow-1 filter-scroll-area"> 
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none active">
+                <i class="fa-solid fa-house mb-1"></i>
+                <small>New</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-mountain-sun mb-1"></i>
+                <small>Mountains</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-water mb-1"></i>
+                <small>Lakefront</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-campground mb-1"></i>
+                <small>Camping</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-person-swimming mb-1"></i>
+                <small>Pools</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-building mb-1"></i>
+                <small>City</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-tree mb-1"></i>
+                <small>Treehouses</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-umbrella-beach mb-1"></i>
+                <small>Beach</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-bahai mb-1"></i>
+                <small>Unique</small>
+            </a>
+            <a href="#" class="category-link d-flex flex-column align-items-center me-3 text-decoration-none text-dark">
+                <i class="fa-solid fa-igloo mb-1"></i>
+                <small>Icy</small>
+            </a>
+        </div>
+
+        <div class="d-flex align-items-center ms-3 ps-3 border-start flex-shrink-0">
+            
+            <button class="btn btn-dark d-none d-md-block py-2 px-3 rounded-pill fw-medium flex-shrink-0 me-3" style="font-size: 0.9rem;">
+                <i class="fa-solid fa-sliders me-2"></i> Filters
+            </button>
+            
+            <div class="d-flex align-items-center ms-2 me-4">
+                <i class="fa-regular fa-sun text-muted me-2" style="font-size: 1.1rem;"></i>
+                <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="darkModeToggle">
+                </div>
+                <i class="fa-solid fa-moon text-muted ms-2" style="font-size: 1.1rem;"></i>
+            </div>
+
+            <div class="d-flex align-items-center ps-4 border-start">
+                <span class="fw-medium me-3 text-nowrap" style="font-size: 0.95rem;">Include Tax (18%)</span>
+                <div class="form-check form-switch m-0">
+                    <input class="form-check-input" type="checkbox" role="switch" id="taxToggle">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container-fluid px-md-5 listings-container">
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 row-cols-xl-4 g-4">
+        <% if(typeof listings !== 'undefined' && listings.length > 0) { %>
+            <% for(let listing of listings) { %>
+                <div class="col">
+                    <a href="/listings/<%= listing._id %>" class="card-link text-decoration-none text-dark">
+                        <div class="card h-100 shadow-none">
+                            <div class="img-container position-relative">
+                                <img 
+                                    src="<%= listing.image?.url || 'https://plus.unsplash.com/premium_photo-1683910767532-3a25b821f7ae?q=80&w=508&auto=format&fit=crop' %>" 
+                                    class="w-100 h-100 object-fit-cover rounded-3" 
+                                    alt="Listing image"
+                                >
+                                <div class="position-absolute top-0 end-0 p-3">
+                                    <i class="fa-regular fa-heart text-white fa-lg" style="text-shadow: 0 0 5px rgba(0,0,0,0.5);"></i>
+                                </div>
+                            </div>
+                            <div class="card-body p-0 pt-2">
+                                <h6 class="card-title mb-0 text-truncate">
+                                    <%= listing.location %>, <%= listing.country %>
+                                </h6>
+                                <p class="card-text text-muted mb-1">
+                                    <%= listing.title %>
+                                </p>
+                                <p class="card-text mt-1 listing-price-container">
+                                    <span class="original-price" data-original-price="<%= listing.price %>">
+                                        &#8377;<%= listing.price.toLocaleString("en-IN") %>
+                                    </span>
+                                    <span class="fw-light" style="font-size: 0.9rem;"> night</span>
+                                    <span class="price-with-tax d-none">(+Tax)</span>
+                                </p>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            <% } %>
+        <% } else { %>
+            
+        <% } %>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const body = document.body;
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const taxToggle = document.getElementById('taxToggle');
+        const originalPrices = document.querySelectorAll('.original-price');
+        const taxSpans = document.querySelectorAll('.price-with-tax');
+        const TAX_RATE = 0.18; // 18% tax rate
+
+        // --- Dark Mode Logic ---
+        const isDarkMode = localStorage.getItem('darkMode') === 'enabled' || 
+                           (localStorage.getItem('darkMode') === null && window.matchMedia('(prefers-color-scheme: dark)').matches);
+
+        if (isDarkMode) {
+            body.classList.add('dark-mode');
+            darkModeToggle.checked = true;
+        }
+
+        darkModeToggle.addEventListener('change', function() {
+            if (this.checked) {
+                body.classList.add('dark-mode');
+                localStorage.setItem('darkMode', 'enabled');
+            } else {
+                body.classList.remove('dark-mode');
+                localStorage.setItem('darkMode', 'disabled');
+            }
+        });
+
+        // --- Tax Toggle Logic ---
+        function updatePrices() {
+            const isTaxIncluded = taxToggle.checked;
+
+            originalPrices.forEach(span => {
+                const price = parseFloat(span.getAttribute('data-original-price'));
+                
+                if (!isNaN(price)) {
+                    let displayPrice;
+                    if (isTaxIncluded) {
+                        // Calculate price with tax and round to nearest whole number
+                        displayPrice = Math.round(price * (1 + TAX_RATE));
+                    } else {
+                        displayPrice = price;
+                    }
+
+                    // Use toLocaleString for proper Indian formatting (commas)
+                    span.innerHTML = `&#8377;${displayPrice.toLocaleString("en-IN")}`;
+                }
+            });
+
+            // Show/Hide the (+Tax) label
+            taxSpans.forEach(span => {
+                if (isTaxIncluded) {
+                    span.classList.remove('d-none');
+                } else {
+                    span.classList.add('d-none');
+                }
+            });
+        }
+        
+        taxToggle.addEventListener('change', updatePrices);
+        
+        // Initial call to set tax visibility if needed (for persistence, though not stored in this example)
+        // Check initial state on load (in case taxToggle's default is checked)
+        if (taxToggle.checked) {
+            updatePrices();
+        }
+    });
+</script>

@@ -1,0 +1,165 @@
+<% if (sucess && sucess.length > 0) { %>
+<div class="pro-alert pro-alert-success" role="alert">
+  <button type="button" class="alert-cross" aria-label="Close">&times;</button>
+
+  <svg class="pro-alert-icon me-3" width="24" height="24" role="img" aria-label="Success:">
+    <use xlink:href="#check-circle-fill"/>
+  </svg>
+
+  <div class="pro-alert-content">
+    <h5 class="pro-alert-heading">Success</h5>
+    <p class="mb-0"><%= sucess %></p>
+  </div>
+
+  <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close" style="display: none;"></button>
+</div>
+<% } %>
+
+<% if (error && error.length > 0) { %>
+<div class="pro-alert pro-alert-danger" role="alert">
+  <button type="button" class="alert-cross" aria-label="Close">&times;</button>
+
+  <svg class="pro-alert-icon me-3" width="24" height="24" role="img" aria-label="Error:">
+    <use xlink:href="#exclamation-triangle-fill"/>
+  </svg>
+
+  <div class="pro-alert-content">
+    <h5 class="pro-alert-heading">Error</h5>
+    <p class="mb-0"><%= error %></p>
+  </div>
+
+  <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close" style="display: none;"></button>
+</div>
+<% } %>
+<style>
+  /* --- Base Alert Styling (pro-alert) --- */
+.pro-alert {
+  --pro-alert-border-radius: 8px; /* Softer corners */
+  --pro-alert-padding: 1rem 1.5rem; /* More generous padding */
+  --pro-alert-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* Soft, subtle shadow */
+
+  display: flex;
+  align-items: flex-start; /* Align content to the top (especially when content is long) */
+  gap: 1rem; /* Space between icon and content */
+  padding: var(--pro-alert-padding);
+  margin-bottom: 1.5rem; /* Space below the alert */
+  border: 1px solid var(--pro-alert-border-color);
+  border-left: 5px solid var(--pro-alert-icon-color); /* Highlight bar on the left */
+  border-radius: var(--pro-alert-border-radius);
+  box-shadow: var(--pro-alert-shadow);
+  /* Ensure the close transition works nicely */
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateY(0);
+}
+
+/* --- Success State --- */
+.pro-alert-success {
+  --pro-alert-bg-color: #e6f6e6; /* Very light green background */
+  --pro-alert-text-color: #1e6c38; /* Darker green text for readability */
+  --pro-alert-border-color: #b3e0b3; /* Medium green border */
+  --pro-alert-icon-color: #28a745; /* Bright green icon */
+  
+  background-color: var(--pro-alert-bg-color);
+  color: var(--pro-alert-text-color);
+}
+
+/* --- Danger/Error State --- */
+.pro-alert-danger {
+  --pro-alert-bg-color: #fcebeb; /* Very light red/pink background */
+  --pro-alert-text-color: #8c2a3e; /* Darker red text for readability */
+  --pro-alert-border-color: #f5baba; /* Medium red border */
+  --pro-alert-icon-color: #dc3545; /* Bright red icon */
+
+  background-color: var(--pro-alert-bg-color);
+  color: var(--pro-alert-text-color);
+}
+
+/* --- Icon Styling --- */
+.pro-alert-icon {
+  flex-shrink: 0; /* Prevents the icon from being squished */
+  fill: var(--pro-alert-icon-color);
+  width: 28px; /* Slightly larger icon */
+  height: 28px;
+  margin-top: 2px; /* Slight adjustment for better vertical alignment */
+}
+
+/* --- Content & Heading Styling --- */
+.pro-alert-content {
+  flex-grow: 1; /* Allow content to take up the remaining space */
+}
+
+.pro-alert-heading {
+  font-size: 1.15rem;
+  font-weight: 600; /* Semi-bold */
+  margin-bottom: 0.25rem; /* Tighter spacing below the heading */
+  color: inherit; /* Inherit the main text color */
+}
+
+.pro-alert-content p {
+  font-size: 0.95rem; /* Slightly smaller body text */
+}
+
+/* --- Custom Close Button Styling (.alert-cross) --- */
+.alert-cross {
+  --cross-color: #7a7a7a; /* Default grey color for a softer look */
+
+  background: none;
+  border: none;
+  cursor: pointer;
+  /* Use a slightly smaller 'x' for a modern look */
+  font-size: 1.25rem; 
+  line-height: 1; /* Adjust vertical position */
+  font-weight: normal;
+  color: var(--cross-color);
+  padding: 0; /* Remove default button padding */
+  margin-left: auto; /* Push to the right */
+  opacity: 0.6; /* Start slightly transparent */
+  transition: all 0.2s ease;
+  
+  /* Positioning and size */
+  width: 24px;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* Ensure it is aligned properly at the top */
+  margin-top: 0;
+  margin-right: -0.5rem; /* Pull button slightly off the edge */
+}
+
+/* Hover and Focus States */
+.alert-cross:hover, .alert-cross:focus {
+  opacity: 1;
+  color: var(--pro-alert-icon-color); /* Match icon color on hover for context */
+  outline: none; /* Remove default focus outline */
+  transform: rotate(90deg); /* Little flair on close */
+}
+
+/* Override for danger cross button to match error color on hover */
+.pro-alert-danger .alert-cross:hover {
+  color: var(--pro-alert-icon-color);
+}
+</style>
+<script>
+  // Select all cross buttons
+const crossButtons = document.querySelectorAll('.alert-cross');
+
+crossButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    const alert = button.closest('.pro-alert');
+    if (alert) {
+      // 1. Apply the visual exit effect (defined in CSS transition)
+      // We set the opacity to 0 and shift it slightly up for a "fly-out" effect
+      alert.style.opacity = '0';
+      alert.style.transform = 'translateY(-10px)';
+
+      // 2. Remove from DOM after the transition is complete
+      // Should match the 0.3s transition time in the CSS
+      setTimeout(() => {
+        alert.remove();
+      }, 300);
+    }
+  });
+});
+</script>
